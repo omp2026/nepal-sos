@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Nepal SOS: a prototype by Om Prasad Poudel where one emergency alert reaches the nearest police, ambulance or fire unit.">
+<meta name="theme-color" content="#101827">
+<title>Nepal SOS case study | Om Prasad Poudel</title>
+<style>
+:root{--bg:#0b1220;--panel:#121d30;--panel2:#17243a;--text:#edf3fb;--muted:#a8b6ca;--line:rgba(255,255,255,.11);--accent:#78d7c2;--accent2:#9bbcff;--red:#ff5a78;--max:1120px}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(ellipse at 80% 0%,#1b3150 0,transparent 38%),var(--bg);color:var(--text);font:16px/1.65 Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(var(--max),calc(100% - 40px));margin:auto}
+header{position:sticky;top:0;z-index:5;background:rgba(11,18,32,.82);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+nav{min-height:72px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.brand{font-weight:800;letter-spacing:-.04em}.brand span{color:var(--accent)}
+.back{color:var(--muted);font-size:.92rem}.back:hover{color:var(--accent)}
+.hero{padding:80px 0 50px;display:grid;grid-template-columns:1.2fr .8fr;gap:48px;align-items:center}
+.eyebrow{color:var(--accent);text-transform:uppercase;letter-spacing:.18em;font-size:.76rem;font-weight:800}
+h1{font-size:clamp(2.6rem,6vw,4.6rem);line-height:1;letter-spacing:-.05em;margin:16px 0 20px}
+h1 span{color:var(--red)}
+.lead{color:var(--muted);max-width:640px;font-size:1.12rem}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.btn{padding:12px 19px;border-radius:999px;font-weight:750;border:1px solid var(--line);display:inline-flex}
+.btn.primary{background:var(--accent);color:#071521;border-color:var(--accent)}
+.btn:hover{border-color:var(--accent)}
+.flow{background:var(--panel);border:1px solid var(--line);border-radius:24px;padding:22px;display:grid;gap:10px}
+.flow div{background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.flow b{display:block}.flow small{color:var(--muted)}
+.flow .sos{background:var(--red);color:#fff;border-color:var(--red);text-align:center;font-size:1.4rem;font-weight:800}
+.flow .arrow{background:none;border:0;padding:0;text-align:center;color:var(--accent)}
+section{padding:46px 0;border-top:1px solid var(--line)}
+h2{font-size:clamp(1.8rem,4vw,2.6rem);letter-spacing:-.04em;line-height:1.1;margin:8px 0 16px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:20px}
+.card h3{margin:0 0 6px;color:var(--accent)}
+.card p{margin:0;color:var(--muted)}
+ol.steps{list-style:none;counter-reset:s;padding:0;display:grid;gap:12px;max-width:820px}
+ol.steps li{counter-increment:s;position:relative;padding:14px 16px 14px 62px;background:var(--panel);border:1px solid var(--line);border-radius:16px}
+ol.steps li::before{content:counter(s);position:absolute;left:16px;top:14px;width:30px;height:30px;border-radius:50%;background:var(--accent);color:#071521;font-weight:800;text-align:center;line-height:30px}
+ol.steps b{color:var(--text)}
+ul.plain{max-width:820px;padding-left:20px;color:var(--muted)}ul.plain b{color:var(--text)}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.tags span{border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:.88rem;color:var(--muted)}
+.note{color:var(--muted);font-size:.92rem;max-width:820px}
+footer{padding:36px 0;color:var(--muted);border-top:1px solid var(--line);font-size:.92rem}
+@media(max-width:820px){.hero{grid-template-columns:1fr;padding-top:48px}.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><nav class="wrap"><a class="brand" href="/">OM <span>POUDEL.</span></a><a class="back" href="/#projects">← Back to portfolio</a></nav></header>
+<main>
+<div class="wrap hero">
+<div>
+<div class="eyebrow">Project · Prototype · December 2026</div>
+<h1>Nepal <span>SOS</span>: one alert, the nearest help.</h1>
+<p class="lead">A working prototype I built where one emergency SOS goes straight to the nearest police station, ambulance base or fire station in Nepal, so nobody is told "that's not our area, call another number".</p>
+<div class="actions">
+<a class="btn primary" href="#how">How it works</a>
+<a class="btn" href="#demo">Watch the demo</a>
+</div>
+<div class="tags"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>SVG map</span><span>Real-time database</span><span>English + नेपाली</span></div>
+</div>
+<div class="flow" aria-label="How an alert flows">
+<div class="sos">SOS</div>
+<div><b>Police, ambulance or fire?</b><small>One button for every emergency</small></div>
+<div class="arrow">↓ nearest unit by distance</div>
+<div><b>Chitwan caller, friend in Kathmandu</b><small>Routed to Kathmandu, where help is needed</small></div>
+<div class="arrow">↓ live on the dashboard</div>
+<div><b>Acknowledge → Dispatch → Resolved</b><small>Backup station after 60 seconds</small></div>
+</div>
+</div>
+
+<section id="problem"><div class="wrap">
+<div class="eyebrow">The problem</div>
+<h2>In an emergency, the wrong district is a lost minute.</h2>
+<div class="grid">
+<div class="card"><h3>Too many numbers</h3><p>Police is 100, fire is 101, ambulance is 102. In a panic, people have to remember which is which.</p></div>
+<div class="card"><h3>"Not our area"</h3><p>A call reaches the local control room. If the emergency is in another district, the caller can be told to call that district instead.</p></div>
+<div class="card"><h3>No handover</h3><p>There is no system to pass an alert to the right station, so an alert can be dropped with nobody responsible for it.</p></div>
+</div>
+</div></section>
+
+<section id="built"><div class="wrap">
+<div class="eyebrow">What I built</div>
+<h2>Three parts that share one live database.</h2>
+<div class="grid">
+<div class="card"><h3>Caller SOS</h3><p>One button. Choose police, ambulance or fire, pick the place on a map of Nepal, and report for yourself or someone somewhere else.</p></div>
+<div class="card"><h3>Locked phone mock-up</h3><p>One tap on Police, Ambulance or Fire sends an alert with the phone's location. No unlocking and no typing.</p></div>
+<div class="card"><h3>Service dashboards</h3><p>Separate dashboards for police, ambulance and fire, plus a national control room, with live alerts, a map and handover controls.</p></div>
+</div>
+</div></section>
+
+<section id="how"><div class="wrap">
+<div class="eyebrow">How it works</div>
+<h2>No alert is dropped.</h2>
+<ol class="steps">
+<li><b>Routing.</b> The system measures the distance from the emergency to every unit of the service asked for and sends the alert to the nearest one. It routes by where the emergency is, not where the caller is.</li>
+<li><b>Ownership.</b> The receiving unit owns the alert. Staff press Acknowledge, then Dispatch, then Resolved.</li>
+<li><b>Backup after 60 seconds.</b> If nobody acknowledges in time, the next nearest unit of the same service also sees it and can take it over.</li>
+<li><b>Handover.</b> If a station's vehicle is busy, it can request a handover. The alert stays with the first station until the other one accepts.</li>
+<li><b>Audit log.</b> Every step is recorded with its time, so it's clear who saw the alert and when.</li>
+</ol>
+</div></section>
+
+<section id="real"><div class="wrap">
+<div class="eyebrow">From prototype to real system</div>
+<h2>What it would take in Nepal.</h2>
+<ul class="plain">
+<li><b>Locked phones:</b> every phone can dial an emergency number from the lock screen. The call-taker would enter the alert into the dashboard, and the system routes it. The lock screen in the prototype is a mock-up of a future phone-level feature.</li>
+<li><b>Automatic location:</b> Advanced Mobile Location (AML) sends a phone's GPS location only when an emergency number is dialled. It needs Nepal's telecom authority and mobile operators to switch it on with Google and Apple. I haven't confirmed whether Nepal supports it today.</li>
+<li><b>One number:</b> a single emergency number for every service, like 000 in Australia or 112 in Europe.</li>
+<li><b>Text message backup:</b> an SMS with coordinates for areas with weak mobile data.</li>
+<li><b>Privacy:</b> location is shared only when an SOS is sent, only with the emergency service, and deleted after the case is closed.</li>
+</ul>
+</div></section>
+
+<section id="demo"><div class="wrap">
+<div class="eyebrow">Demo</div>
+<h2>An SOS from a phone, live on the station dashboard.</h2>
+<!-- Replace this paragraph with the demo video, for example: <video src="nepal-sos-demo.mp4" controls playsinline style="width:100%;border-radius:20px"></video> -->
+<p class="note">Demo video coming soon: an SOS sent from a phone for a friend at Ratna Park, arriving on the Kathmandu station dashboard, acknowledged, and handed over to Lalitpur.</p>
+</div></section>
+
+<section><div class="wrap">
+<div class="eyebrow">What's next</div>
+<h2>A small pilot in Chitwan.</h2>
+<p class="note">I'm considering a short proposal to Nepal Police for a small pilot in Chitwan.</p>
+<p class="note">This is a prototype. Station names and locations are sample data, and it doesn't contact any real emergency service. In a real emergency in Nepal, call 100 (police), 101 (fire) or 102 (ambulance).</p>
+</div></section>
+</main>
+<footer><div class="wrap">© Om Prasad Poudel · <a href="/" style="color:var(--accent)">ompoudel.name.np</a></div></footer>
+</body>
+</html>
